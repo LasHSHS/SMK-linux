@@ -11,9 +11,9 @@ file deletion, matching logic).
 "why" decision) whenever you make a structural or behavioral change.** See
 `.cursor/rules/agent-docs.mdc` for the enforcement rule.
 
-**Related:** [AUDIENCE_BRIEFING.md](AUDIENCE_BRIEFING.md) — comprehensive CEO / PM / developer product briefing (v1.0.0).
-[QUALITY_SPRINT_PLAN.md](QUALITY_SPRINT_PLAN.md) — locked Trust-first sprint (duplicates → export UX → outcome).
-[QUALITY_ASSESSMENT.md](QUALITY_ASSESSMENT.md) — Cursor Pro + Perplexity assessment for boss review/correction.
+**Related:** [AUDIENCE_BRIEFING.md](AUDIENCE_BRIEFING.md) – comprehensive CEO / PM / developer product briefing (v1.0.0).
+[QUALITY_SPRINT_PLAN.md](QUALITY_SPRINT_PLAN.md) – locked Trust-first sprint (duplicates → export UX → outcome).
+[QUALITY_ASSESSMENT.md](QUALITY_ASSESSMENT.md) – Cursor Pro + Perplexity assessment for boss review/correction.
 
 ## What SMK is
 
@@ -142,7 +142,7 @@ with each other):
 - `_list_known_accounts()` unions AppData internal roots, `base_dir`
   children, and `Desktop/` children, but **only folders that pass
   `is_smk_account_name()`** (identity / checkpoint / json / `SMK-run-info`
-  markers). Non-empty Desktop folders alone are not accounts — see
+  markers). Non-empty Desktop folders alone are not accounts – see
   DECISIONS 2026-08-04 (USB2 silent rename). Still excludes the technical
   base_dir container when it sits on the Desktop.
 - Existing-account activate: never silently rename to add `-memories`;
@@ -178,7 +178,7 @@ Entry point: `process_bundled_export(...)`. Rough flow:
    deliberately does not support (offline-only by design). Analysis also
    reports JSON row count, year span, ZIP total bytes, and whether download
    URLs are empty (normal for bundled). GUI Start soft-warns if free disk is
-   under `(1× or 2× ZIP) + ~5 GB` — 2× when “Also save without filters” is on
+   under `(1× or 2× ZIP) + ~5 GB` – 2× when “Also save without filters” is on
    (Cancel / Continue anyway). Snapchat ZIPs ≈ cloud size (Las ~49 GB ZIP ≈
    50.6 GB cloud); filters-only finish ≈ ZIP, keep_raw ≈ 2× ZIP.
 2. **Extract ZIP(s) to `staging/`** - main/overlay files are paired by
@@ -199,7 +199,7 @@ Entry point: `process_bundled_export(...)`. Rough flow:
    `items.items()` in **sorted-by-stem order** for media-id matching
    determinism. See DECISIONS.md 2026-07-14 (videos) and 2026-07-26 (photos).
 4. **Process items** - `_process_single_item()`, via `ThreadPoolExecutor`.
-   When **keep_raw** is on: **two phases** — (1) all missing raw copies
+   When **keep_raw** is on: **two phases** – (1) all missing raw copies
    (`only="raw"`), then (2) all missing merged/overlay outputs
    (`only="merged"`). When keep_raw is off: a single merged pass. If merged
    already exists and only raw is missing, phase 1 fills raw and **skips**
@@ -276,13 +276,13 @@ Manual **Review duplicates** (Technical view) for leftovers / manual mode.
 hashing, encode, and late duplicate scans. Cancelled runs return
 `stats.stopped_by_user` (GUI shows Stopped, not the success summary).
 
-**Already-complete fast path:** `library_already_complete()` — if every
+**Already-complete fast path:** `library_already_complete()` – if every
 checkpoint output exists and ZIP main stems are accounted for
 (done/skipped + `load_staging_removed_stems`), skip extract/encode; still
 run a quick late duplicate safety check.
 
-**Early (staging, before match/encode):** `dedupe_staging_items()` — byte
-then visual — removes duplicate staging mains + overlays so they are never
+**Early (staging, before match/encode):** `dedupe_staging_items()` – byte
+then visual – removes duplicate staging mains + overlays so they are never
 processed.
 
 **Late (merged/, after process):** `scan_content_duplicates` /
@@ -290,12 +290,12 @@ processed.
 `merged/` (+ `raw/` when enabled).
 
 - **Byte:** whole-file SHA-256 (same-size buckets only).
-- **Visual/deep:** decoded content hash (ffmpeg video MD5 / PIL RGB) — not
+- **Visual/deep:** decoded content hash (ffmpeg video MD5 / PIL RGB) – not
   "looks similar"; same pixels/stream. Caches (size+mtime):
   `duplicates_visual_hash_cache.json` (merged/) and
   `duplicates_staging_visual_hash_cache.json` (staging; survives staging
   delete). First full visual pass is slow; repeats are cheap. Do not
-  reintroduce ffprobe pre-filters (tried/reverted 2026-07-19 — slower).
+  reintroduce ffprobe pre-filters (tried/reverted 2026-07-19 – slower).
 
 ## Staging verification (`smd/staging_check.py`)
 
@@ -308,7 +308,7 @@ fixed 2026-07-11). Excludes files intentionally removed via duplicate review
 
 This check is expensive (minutes on a large library) and runs in
 `StagingVerifyWorker` / `CompletionFinalizeWorker` (background), not on the
-GUI thread. **Automatically after every run** — if 100% clean,
+GUI thread. **Automatically after every run** – if 100% clean,
 `technical/staging/` is deleted silently. There is no manual Verify staging
 button and no "keep staging" option (removed 2026-07-30 / 2026-08-01): unpack
 reuse only saved minutes on Las-scale runs, while keeping ~tens of GB of
@@ -321,7 +321,7 @@ truth: how many memories were actually found to process) vs
 `outputs_verified`/`missing_merged`/`missing_raw`. Next section **"How many
 memories"** (from `LocalProcessStats`) shows Snapchat JSON row count, ZIP
 media before dedupe, duplicates removed early/late, this-run processed vs
-library size — without claiming library always equals the JSON row count.
+library size – without claiming library always equals the JSON row count.
 
 ## GUI (`gui/` package + thin `desktop_gui_pyqt.py`)
 
@@ -361,7 +361,7 @@ toggle), then `#tabsShell` with the six tabs.
 Six tabs (`self.tabs`): **Guide**, **Save memories** (Setup / Performance /
 Run / After-processing via `_rebuild_process_controls_grid`), **File
 Checker**, **Help**, **About**, **Palestine** (`gui/tabs/palestine_tab.py` +
-`smd/palestine_content.py` — external resource links and solidarity framing;
+`smd/palestine_content.py` – external resource links and solidarity framing;
 opens links in browser). The tab bar does **not** use
 `setExpanding(True)` - each tab sizes to its own text via Qt's normal
 sizeHint so "Save memories" cannot get clipped (fixed 2026-07-12).
@@ -374,7 +374,7 @@ than a fraction of a second runs off the GUI thread:
   `stage` / `progress` signals. Progress bar is determinate 0–100% **per
   stage** (resets on each stage). Pipeline stages 1–5; GUI stage 6
   ("Finishing last touches") runs in `CompletionMixin` after the worker
-  exits — happy tone / "All done" only after finalize finishes.
+  exits – happy tone / "All done" only after finalize finishes.
 - `StagingVerifyWorker` / `StagingCheckWorker` - staging readiness check.
 - `DuplicateScanWorker` - byte (SHA-256) duplicate scan.
 - `VisualDuplicateScanWorker` - decoded-content duplicate scan (opt-in, slow).
@@ -392,11 +392,11 @@ processes); doing it eagerly made every launch pay that cost (fixed
 
 Folder pick: `resolve_check_folder()` (`smd/media_types.py`) prefers
 `merged/` over `raw/` when the user selects a parent that contains both
-(same memories — scanning both would double-count). The green label and
+(same memories – scanning both would double-count). The green label and
 report preface show which folder is actually checked.
 
 Mid-scan status stays quiet (`_set_check_status_quiet`): step labels + 25%
-buckets only — no spinner; progress bar and Cancel still update freely.
+buckets only – no spinner; progress bar and Cancel still update freely.
 
 `run_full_analysis()` always runs `ScanWorker(..., dry_run=True)` - it never
 renames anything. Extension fixing is not a separate step users need to run:
@@ -411,16 +411,16 @@ extension mismatches on *any* folder, including ones SMK never touched, and
 After the GPS scan, `_apply_scan_report` replaces the metadata panel with one
 HTML library-check report from
 `smd.file_checker_report.build_library_check_report` (`QTextEdit#libraryCheckReport`:
-bold section titles, short rules, light section/item emoji — dates, GPS
+bold section titles, short rules, light section/item emoji – dates, GPS
 embedded vs JSON vs missing with year breakdown, TOP PLACES, full photo WxH
-list with soft size notes from `smd.resolution_notes` — never phone brand
+list with soft size notes from `smd.resolution_notes` – never phone brand
 guesses). Extension dry-run results fold into a one-liner; verbose
 `ScanWorker` log lines are not shown.
 `MapWorker` collects `resolution_counts`, `with_date`/`without_date`, and
-`no_gps_years` in one pass (`_image_dimensions()` for photos only — video
+`no_gps_years` in one pass (`_image_dimensions()` for photos only – video
 dimensions skipped: ffprobe-per-file cost not worth it).
 
-Map markers have hover tooltips (thumbnail preview) only — no click popup.
+Map markers have hover tooltips (thumbnail preview) only – no click popup.
 Marker `click` looks up `window.fileData` by lat/lng and sets
 `window.pyOpenFile`. The GUI polls that and opens photos/videos with the
 OS default app (`QDesktopServices.openUrl` → Photos / Media Player on Windows).
@@ -477,7 +477,7 @@ duration of a run" (2026-07-16).
 | `media_integrity.py` | Cheap real-time output validation (magic bytes) |
 | `video_repair.py` | Best-effort repair of corrupt/incomplete source video |
 | `session_report.py` | Post-run summary shown to the user |
-| `time_estimate.py` | Rough ETA in Performance — file count + video/overlay mix (+ ZIP GB for extract only). Tuned on Las Maximum **3h33m** and Mary Maximum **~7 min** |
+| `time_estimate.py` | Rough ETA in Performance – file count + video/overlay mix (+ ZIP GB for extract only). Tuned on Las Maximum **3h33m** and Mary Maximum **~7 min** |
 | `map_gps.py` | GPS lookups for the File Checker map |
 | `file_checker_report.py` | Library-check summary text (dates, GPS gaps, sizes) |
 | `resolution_notes.py` | Soft WxH labels for File Checker (no phone brands) |

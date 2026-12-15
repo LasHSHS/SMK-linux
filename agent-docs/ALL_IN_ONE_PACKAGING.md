@@ -1,10 +1,10 @@
-# SMK — All-in-One Packaging (project memory)
+# SMK – All-in-One Packaging (project memory)
 
 **Last updated:** 2026-07-07  
-**Owner decision:** Las — file size is **not** a concern. Prefer completeness over a smaller download.
+**Owner decision:** Las – file size is **not** a concern. Prefer completeness over a smaller download.
 
 This document is the canonical note for humans and AI assistants working on SMK.  
-When in doubt about distribution: **end users install only SMK — nothing else.**
+When in doubt about distribution: **end users install only SMK – nothing else.**
 
 ---
 
@@ -50,7 +50,7 @@ powershell -ExecutionPolicy Bypass -File .\build_smd.ps1
 
 This script:
 
-1. Uses `.venv` (developers only — **not** shipped)
+1. Uses `.venv` (developers only – **not** shipped)
 2. Runs `scripts\fetch_ffmpeg.ps1` if `tools\ffmpeg\ffmpeg.exe` is missing
 3. Runs `pyinstaller smd.spec`
 4. Copies ffmpeg into `dist\smd\tools\ffmpeg` (and `_internal` if present)
@@ -115,6 +115,6 @@ Source: gyan.dev **ffmpeg-release-essentials** (Windows). Binaries are gitignore
 
 ## Related docs
 
-- `DISTRIBUTION_GUIDE.md` — release process
-- `README.md` — user-facing overview
-- `tools/ffmpeg/README.md` — ffmpeg folder layout
+- `DISTRIBUTION_GUIDE.md` – release process
+- `README.md` – user-facing overview
+- `tools/ffmpeg/README.md` – ffmpeg folder layout

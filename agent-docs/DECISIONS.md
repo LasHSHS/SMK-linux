@@ -23,7 +23,7 @@ rename needs an explicit Yes (Change output folder path).
 
 **Why**: Opening SMK auto-picked Desktop `USB2` (last alphabetically among
 non-empty folders) and silently renamed it to `USB2-memories`. That folder
-was a USB camera dump, not an SMK library. Desktop is shared space —
+was a USB camera dump, not an SMK library. Desktop is shared space –
 “non-empty folder” ≠ “our account.”
 
 ### 2026-08-04 - Raw-first phases; never re-encode when only raw is missing
@@ -105,7 +105,7 @@ renamed **My Data – zip files**. Technical storage label moved into Run.
 
 **Why**: Titles were hard to parse as box headers; Run’s nested layouts
 added default Qt margins/stretch; Technical toggling was shifting the zip
-section (“lag”). Cursive rejected — hurts grandma readability.
+section (“lag”). Cursive rejected – hurts grandma readability.
 
 ### 2026-08-01 - Add run info as Technical-view checkbox; dashboard toggle on status row
 
@@ -192,7 +192,7 @@ main window (or corner→center jump) looked unprofessional. Reveal only when re
 **What**: Added `build_smk_unix.sh`, `scripts/fetch_ffmpeg.sh`, and
 `.github/workflows/beta-unix.yml`. Cross-platform ffmpeg name resolution
 (no `.exe` required). README marks macOS/Linux as beta / untested.
-Not iOS — desktop only.
+Not iOS – desktop only.
 
 **Why**: Contributors asked for non-Windows paths; maintainer will not
 claim confidence without months of real Mac/Linux soak testing. Official
@@ -277,7 +277,7 @@ plus About’s tool probes ran synchronously on the UI thread.
 
 ### 2026-08-01 - Disk warn = copies×ZIP + 5 GB; ETA uses real ZIP GB
 
-**What**: Soft disk warn when free &lt; `(1 or 2)× ZIP + 5 GB` — 1× filters-only,
+**What**: Soft disk warn when free &lt; `(1 or 2)× ZIP + 5 GB` – 1× filters-only,
 2× if “Also save without filters”, plus **5 GB** OS headroom. ETA extract
 uses real ZIP part total (Las **~49 GB**, not a folder that also held
 `extracted/`). Merge/dup still file-count based (Las Maximum **3 h 33 min**,
@@ -320,12 +320,12 @@ quarantine/debug/account_identity/README. Early+late duplicate scans stay
 **Technical folder keep/drop (reassess)**: Keep `json`, `reports`,
 `checkpoint`, `logs`, `quarantine`, `account_identity.json`, `README`.
 `staging` stays temporary (auto-delete after clean verify). `debug` rarely
-used but cheap empty folder — keep for failure dumps. Do not drop
+used but cheap empty folder – keep for failure dumps. Do not drop
 `account_identity` (layout/mydata bookkeeping; without it After-processing
 resolves wrong folders).
 
 **Layout note (not migrated yet)**: Prefer one account folder per person
-(`Las-memories` / `Mary-memories`) under Desktop or a chosen base — avoid an
+(`Las-memories` / `Mary-memories`) under Desktop or a chosen base – avoid an
 extra parent `Memories/` that holds multiple accounts. Nested
 `account/Memories/` in technical mode is separate; unify later if desired.
 
@@ -376,7 +376,7 @@ counts distinguish this-run processed vs library size.
 
 **Why**: After staging auto-delete, a second Start on a finished account
 re-extracted ZIPs and re-ran minutes of visual staging hashing, then
-processed nothing — Cancel also did nothing until the encode loop. Honest
+processed nothing – Cancel also did nothing until the encode loop. Honest
 counts fix “library kept 0” on no-op resumes.
 
 ### 2026-07-31 - File Checker summary: no phone guesses from resolution
@@ -437,7 +437,7 @@ the post-run skip path. Every successful run always runs
 deletes `technical/staging/` automatically.
 
 **Why**: Staging is only the unpacked ZIP. On Las (~14k memories / ~4h),
-reuse saved ~2 minutes of extract — not ~20–50%. The option mainly left
+reuse saved ~2 minutes of extract – not ~20–50%. The option mainly left
 tens of GB on disk and skipped the integrity check users actually need.
 Manual "Verify staging" remains for Technical view.
 
@@ -462,7 +462,7 @@ The existing `QProgressBar` is kept and **resets to 0% each stage**, then
 fills to 100% for that stage (`__SMD_PROGRESS__` + existing X/Y status
 lines). Never use an indeterminate bar. Stage 6 ("Finishing last touches")
 is GUI-owned: `on_download_finished` no longer says "completed successfully"
-or plays the happy tone — that waits until
+or plays the happy tone – that waits until
 `CompletionMixin._on_completion_finalize_finished` after verify/summary.
 
 **Why**: Long Mary/Las runs left the bar stuck or at 100% while extract,
@@ -917,7 +917,7 @@ else `Memories {id}`. The yellow export summary banner shows account + save
 path.
 
 **Why**: ZIP filenames are opaque (`mydata~1783…`); users already organize
-exports in named folders — use that instead of a redundant text field.
+exports in named folders – use that instead of a redundant text field.
 
 ### 2026-07-19 - Palestine tab with resource links and policy-focused framing
 

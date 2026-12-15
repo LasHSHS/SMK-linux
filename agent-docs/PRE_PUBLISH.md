@@ -1,6 +1,6 @@
-# SMK — Pre-publication checklist
+# SMK – Pre-publication checklist
 
-Author: **Las HS** — [las-hs.com](https://las-hs.com)
+Author: **Las HS** – [las-hs.com](https://las-hs.com)
 
 Use this list before publishing to GitHub, creating a release, or distributing the installer.
 
@@ -31,7 +31,7 @@ Use this list before publishing to GitHub, creating a release, or distributing t
 
 - [ ] Full bundled export processed (13k+ files for Las account)
 - [ ] After a clean run, `technical/staging/` is auto-removed (or left if verify failed)
-- [ ] **Review duplicates** — keep the copies you want; the rest are permanently deleted
+- [ ] **Review duplicates** – keep the copies you want; the rest are permanently deleted
 - [ ] Spot-check: merged vs raw on photos with/without overlays
 - [ ] Run on clean Windows 10 and Windows 11 VM (no Python installed)
 - [ ] Test resume after cancel mid-processing
@@ -78,19 +78,19 @@ Use this list before publishing to GitHub, creating a release, or distributing t
 
 **Honest gaps to improve before marketing as “best”:**
 
-1. **UI polish** — theme system added; still PyQt5 widgets (not Flutter/Electron-level polish)
-2. **macOS / Linux** — Windows-first today
-3. **One-click installer** — MSI/Inno Setup vs zip + bat
-4. **Duplicate deletion is permanent** — user selects keepers and confirms (by design; no undo)
-5. **HEIC/WebP viewer compatibility** — some Windows apps struggle; JPG is safest for merged
-6. ~~**Video quality vs size** — CRF 0 is lossless but huge~~ — fixed: overlay merges now use CRF 16 (VMAF-verified 99.9+ visually lossless vs the old CRF 0 output), cutting overlay video size by ~85-90% with no perceptible quality loss
+1. **UI polish** – theme system added; still PyQt5 widgets (not Flutter/Electron-level polish)
+2. **macOS / Linux** – Windows-first today
+3. **One-click installer** – MSI/Inno Setup vs zip + bat
+4. **Duplicate deletion is permanent** – user selects keepers and confirms (by design; no undo)
+5. **HEIC/WebP viewer compatibility** – some Windows apps struggle; JPG is safest for merged
+6. ~~**Video quality vs size** – CRF 0 is lossless but huge~~ – fixed: overlay merges now use CRF 16 (VMAF-verified 99.9+ visually lossless vs the old CRF 0 output), cutting overlay video size by ~85-90% with no perceptible quality loss
 
 **Strengths to highlight:**
 
 - Built for **your** exact pain (400+ hours, 2026 export format, no CDN links)
 - **Transparent** folder layout (`technical/` visible, not hidden)
 - **Safety nets**: staging verify, corrupt JPEG guard, checkpoint repair
-- **No upload** — privacy vs cloud converters
+- **No upload** – privacy vs cloud converters
 
 ---
 
@@ -111,4 +111,4 @@ Use this list before publishing to GitHub, creating a release, or distributing t
 
 ---
 
-*Last updated: July 2026 — Las HS / SMK*
+*Last updated: July 2026 – Las HS / SMK*

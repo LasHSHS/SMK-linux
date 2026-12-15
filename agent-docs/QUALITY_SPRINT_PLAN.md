@@ -2,7 +2,7 @@
 
 **Status:** Decided. Do not reopen the debates listed under “Out of scope this sprint” until items 1–2 are done.
 
-**Related:** [QUALITY_ASSESSMENT.md](QUALITY_ASSESSMENT.md) — full Cursor Pro + Perplexity assessment for the boss to review/correct.
+**Related:** [QUALITY_ASSESSMENT.md](QUALITY_ASSESSMENT.md) – full Cursor Pro + Perplexity assessment for the boss to review/correct.
 
 **Rule for agents:** Implement changes only from this plan (or boss corrections to it). Do not expand into CDN support, wizards, rebrand, signing-first, or Palestine relocation unless the boss explicitly changes the locked decisions below.
 
@@ -13,13 +13,13 @@
 | # | Decision |
 |---|----------|
 | 1 | **Trust → Outcome → Reach** (priority order this quarter) |
-| 2 | **Primary audience: you + aligned users** — not generic YouTube/GitHub strangers |
+| 2 | **Primary audience: you + aligned users** – not generic YouTube/GitHub strangers |
 | 3 | **Duplicates: safe-trash/quarantine as default; permanent delete = advanced/explicit** |
 | 4 | **Link-only exports: educate toward bundled re-export + calm note that CDN tools exist; no CDN in core** |
 | 5 | **Palestine: keep visible in-app this sprint; no relocation to About/docs** |
 | 6 | **Pride metric:** scariest destructive edge case fixed + export story clear + one aligned friend can finish a run alone |
 
-**One-line identity:** SMK is a **safety-first niche archive tool** for people who accept its boundaries (offline, ZIP-only, bundled media, values visible) — not a mass-market JSON/HTML + CDN downloader.
+**One-line identity:** SMK is a **safety-first niche archive tool** for people who accept its boundaries (offline, ZIP-only, bundled media, values visible) – not a mass-market JSON/HTML + CDN downloader.
 
 ---
 
@@ -27,7 +27,7 @@
 
 Do in this sequence. Stop after #3 if time is short; #4 is optional.
 
-### 1. Duplicate flow (Trust — start here)
+### 1. Duplicate flow (Trust – start here)
 
 - Default action: move duplicate candidates to a recoverable safe-trash / quarantine folder (not `unlink` / permanent delete).
 - Permanent delete: keep for power users, behind explicit advanced UI + blunt danger wording.
@@ -51,7 +51,7 @@ Do in this sequence. Stop after #3 if time is short; #4 is optional.
 ### 4. First-run friction (only if needed)
 
 - Progressive disclosure on Save memories (core path visible; advanced behind a fold).
-- Only after real aligned users still get lost — not as a wizard rewrite.
+- Only after real aligned users still get lost – not as a wizard rewrite.
 
 ---
 
@@ -79,5 +79,5 @@ Boss can honestly say:
 
 - Prefer small, targeted GUI + docs changes; no pipeline rewrite.
 - Verify current duplicate-delete paths in `gui/dialogs.py`, Save memories / completion mixins, and any duplicate report helpers before changing defaults.
-- Export classification already lives in `smd/export_detect.py` (`ExportFormat`, `LINKS_ONLY`, etc.) — improve UX messaging, don’t reinvent detection.
+- Export classification already lives in `smd/export_detect.py` (`ExportFormat`, `LINKS_ONLY`, etc.) – improve UX messaging, don’t reinvent detection.
 - After behavioral changes: update [ARCHITECTURE.md](ARCHITECTURE.md) and add a dated “why” to [DECISIONS.md](DECISIONS.md) if the trade-off is non-obvious.

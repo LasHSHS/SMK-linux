@@ -1,4 +1,4 @@
-# SMK quality assessment — Cursor Pro & Perplexity (2026-07-19)
+# SMK quality assessment – Cursor Pro & Perplexity (2026-07-19)
 
 **Purpose:** Log what we assessed so the boss can read, correct, and override.  
 **Actionable plan:** [QUALITY_SPRINT_PLAN.md](QUALITY_SPRINT_PLAN.md) (locked decisions + sprint order).  
@@ -16,7 +16,7 @@ SMK solves a real problem: Snapchat’s “Download My Data” path is often bro
 - Process **entirely offline** (no login, no CDN download, no telemetry in the core pipeline).
 - Produce a proper local photo/video library: **overlay merge**, capture time / GPS where available, careful matching, staging verify, resume, quarantine.
 
-**Boss — correct us if:** the product is meant to grow into link/CDN download, or if “bundled only” is temporary rather than a hard line.
+**Boss – correct us if:** the product is meant to grow into link/CDN download, or if “bundled only” is temporary rather than a hard line.
 
 ---
 
@@ -29,7 +29,7 @@ SMK solves a real problem: Snapchat’s “Download My Data” path is often bro
 | Boundaries | No login, no CDN, ZIP-only by design |
 | Solo maintainability | Targeted changes, no giant rewrites |
 
-**Boss — correct us if:** Reach / strangers / signed distribution / cross-platform are higher priority than we assumed.
+**Boss – correct us if:** Reach / strangers / signed distribution / cross-platform are higher priority than we assumed.
 
 ---
 
@@ -43,7 +43,7 @@ Relative to many niche tools (JSON/HTML + CDN downloaders, EXIF fixers, simple G
 - Explicit export-format detection (bundled vs links-only vs JSON-only) instead of failing mid-run.
 - Duplicate *detection* beyond naive “same filename” (byte + visual/deep scan in the pipeline).
 
-**Boss — correct us if:** any of these are weaker in practice than we claim, or if competitors already match overlay + staging culture in ways we underweighted.
+**Boss – correct us if:** any of these are weaker in practice than we claim, or if competitors already match overlay + staging culture in ways we underweighted.
 
 ---
 
@@ -51,17 +51,17 @@ Relative to many niche tools (JSON/HTML + CDN downloaders, EXIF fixers, simple G
 
 | Gap | Assessment |
 |-----|------------|
-| First-run cognitive load | Multiple tabs, account vs export, presets, File Checker, After processing — careful engine, busy surface |
+| First-run cognitive load | Multiple tabs, account vs export, presets, File Checker, After processing – careful engine, busy surface |
 | Export-type UX | Detection exists; messaging can still feel like “broken” for link-only ZIPs people got from tutorials |
 | Destructive duplicate default | Pipeline is paranoid; “Review duplicates” → hard delete is the philosophical outlier |
-| Packaging for strangers | Windows-only, unsigned EXE (SmartScreen) — only matters if Reach is a goal |
+| Packaging for strangers | Windows-only, unsigned EXE (SmartScreen) – only matters if Reach is a goal |
 | Competitive positioning copy | Subtitle/README could say “offline export converter, not a CDN client” more loudly |
 
-**Boss — correct us if:** cold users already find Save memories clear, or if duplicate delete is rarely used / already feels safe enough to you.
+**Boss – correct us if:** cold users already find Save memories clear, or if duplicate delete is rarely used / already feels safe enough to you.
 
 ---
 
-## 5. Competition (our framing — open to correction)
+## 5. Competition (our framing – open to correction)
 
 We argued the bar moved up: polished GUIs/CLIs now do download + metadata + resume narratives across platforms. That does **not** erase SMK’s moat (overlay + offline + staging culture), but it does mean:
 
@@ -70,7 +70,7 @@ We argued the bar moved up: polished GUIs/CLIs now do download + metadata + resu
 
 Examples discussed in chat (illustrative, not a full market study): ToTheMax-style memories downloaders, ethanwheatthin GUI, various `memories_history.json` / HTML CDN tools, EXIF-focused CLIs.
 
-**Boss — correct us if:** you’ve already evaluated specific competitors and we mischaracterized what they do or don’t do (especially overlays / staging / offline).
+**Boss – correct us if:** you’ve already evaluated specific competitors and we mischaracterized what they do or don’t do (especially overlays / staging / offline).
 
 ---
 
@@ -78,11 +78,11 @@ Examples discussed in chat (illustrative, not a full market study): ToTheMax-sty
 
 ### 6.1 Duplicates vs safety culture
 
-**Claim:** Staging delete is gated; quarantine exists; merged isn’t auto-wiped — but duplicate review can permanently delete library media. Users skim; “review” sounds harmless; mistakes are irreversible.
+**Claim:** Staging delete is gated; quarantine exists; merged isn’t auto-wiped – but duplicate review can permanently delete library media. Users skim; “review” sounds harmless; mistakes are irreversible.
 
 **Recommendation we locked:** safe-trash/quarantine **default**; permanent delete **advanced**.
 
-**Boss — correct us if:** you rely on permanent delete every run and refuse a move-aside default, or if duplicates never touch `merged/` / user-facing library paths in ways we assumed.
+**Boss – correct us if:** you rely on permanent delete every run and refuse a move-aside default, or if duplicates never touch `merged/` / user-facing library paths in ways we assumed.
 
 ### 6.2 Link-only / hybrid exports
 
@@ -90,29 +90,29 @@ Examples discussed in chat (illustrative, not a full market study): ToTheMax-sty
 
 **Recommendation we locked:** diagnose → Guide to bundled re-export → calm “other tools use the network” note. **No CDN in core.**
 
-**Boss — correct us if:** you’d rather hard-refuse with no mention of other tools, or you’d rather add CDN after all.
+**Boss – correct us if:** you’d rather hard-refuse with no mention of other tools, or you’d rather add CDN after all.
 
 ### 6.3 First-run / golden path
 
 **Claim:** Guide + Export + Account + Start is a golden path *for people who already know the app*; cold users see options, not rigor. Full wizard is expensive and was rejected as urgent; progressive disclosure later is enough.
 
-**Boss — correct us if:** first-run confusion is already your top pain (friends bounce) and should outrank or equal duplicates this sprint.
+**Boss – correct us if:** first-run confusion is already your top pain (friends bounce) and should outrank or equal duplicates this sprint.
 
 ### 6.4 Palestine / identity
 
-**Early Perplexity lean:** move heavy content to About/docs; lighter chrome — for trust/contributors/Reach.
+**Early Perplexity lean:** move heavy content to About/docs; lighter chrome – for trust/contributors/Reach.
 
 **Cursor Pro pushback:** if audience is aligned and Reach is last, relocating politics this sprint is premature Reach optimization; keep visible; optional one-line “non-technical; memories never leave this PC.”
 
 **Locked:** keep Palestine visible in-app; **no relocation this sprint**. Revisit only if you later choose Reach.
 
-**Boss — correct us if:** you want quieter chrome now anyway, or the tab placement/order should change for your own reasons (not adoption).
+**Boss – correct us if:** you want quieter chrome now anyway, or the tab placement/order should change for your own reasons (not adoption).
 
 ### 6.5 Packaging / signing
 
 **Claim:** Signing matters for strangers + SmartScreen; secondary if distribution stays friends/aligned. Not the pride metric this sprint.
 
-**Boss — correct us if:** you plan public EXE distribution soon and signing should jump the queue.
+**Boss – correct us if:** you plan public EXE distribution soon and signing should jump the queue.
 
 ---
 
@@ -124,7 +124,7 @@ Examples discussed in chat (illustrative, not a full market study): ToTheMax-sty
 | **Outcome** | One run → usable library | Strong for bundled; muddy for wrong export type / “where’s my folder?” |
 | **Reach** | Cold stranger finishes alone | Weaker; consciously deprioritized |
 
-**Boss — correct us if:** you’d score any layer differently, or you want Reach raised this quarter after all.
+**Boss – correct us if:** you’d score any layer differently, or you want Reach raised this quarter after all.
 
 ---
 
@@ -136,7 +136,7 @@ Examples discussed in chat (illustrative, not a full market study): ToTheMax-sty
 | First-run load | Real but not #1 this sprint | Understated if friends already bounce hard |
 | Competition polish | Stronger than “toy scripts” | Overstated vs your overlay+safety bundle |
 | Contributor filter from Palestine tab | Real for *some* people; not this sprint’s problem if niche | Overstated if you don’t want contributors |
-| Maintenance of UI surface | Mild underestimation by boss | Soft claim — correct if you disagree |
+| Maintenance of UI surface | Mild underestimation by boss | Soft claim – correct if you disagree |
 
 ---
 
@@ -182,6 +182,6 @@ Edit this section (or add notes inline above). Agents should update [QUALITY_SPR
 
 ## 12. Joint closing judgment (for you to accept or reject)
 
-> SMK’s pipeline is ahead of the niche; stranger-facing product is behind if measured as a mass-market downloader. The main integrity hole is destructive duplicate cleanup vs the rest of the safety culture. The main communication hole is wrong-export-type dead ends. Fix those before chasing Reach, signing, or politics relocation. Own the niche: offline bundled archive tool with overlays and paranoia — not another CDN client.
+> SMK’s pipeline is ahead of the niche; stranger-facing product is behind if measured as a mass-market downloader. The main integrity hole is destructive duplicate cleanup vs the rest of the safety culture. The main communication hole is wrong-export-type dead ends. Fix those before chasing Reach, signing, or politics relocation. Own the niche: offline bundled archive tool with overlays and paranoia – not another CDN client.
 
 **If this paragraph is wrong, rewrite it here as the boss’s version.**

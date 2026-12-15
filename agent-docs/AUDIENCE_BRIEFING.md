@@ -1,4 +1,4 @@
-# SMK — Comprehensive Briefing (CEO · PM · Developer)
+# SMK – Comprehensive Briefing (CEO · PM · Developer)
 
 Product briefing for SMK v1.0.0. Documents the product as built today.
 
@@ -6,7 +6,7 @@ Product briefing for SMK v1.0.0. Documents the product as built today.
 
 ## Executive summary (all audiences)
 
-**Snapchat Memories Keeper (SMK)** is a **Windows desktop application** that converts Snapchat’s official “Download My Data” export into a **normal, local photo/video library** — with filters merged back in, capture dates embedded, GPS preserved, and safe resume on large exports. Processing is **offline**, **local-only**, and **not affiliated with Snap Inc.**
+**Snapchat Memories Keeper (SMK)** is a **Windows desktop application** that converts Snapchat’s official “Download My Data” export into a **normal, local photo/video library** – with filters merged back in, capture dates embedded, GPS preserved, and safe resume on large exports. Processing is **offline**, **local-only**, and **not affiliated with Snap Inc.**
 
 - **Author:** Las HS · **Version:** 1.0.0 · **License:** GPLv3 (PyQt5 linkage)
 - **Distribution:** Portable `SMK.exe` folder via PyInstaller (+ optional Inno Setup installer)
@@ -41,7 +41,7 @@ flowchart LR
 
 ---
 
-# Part 1 — For a CEO
+# Part 1 – For a CEO
 
 ## What problem exists in the market
 
@@ -57,13 +57,13 @@ Snapchat lets users export Memories, but the export is **not a finished photo li
 | Privacy                              | Cloud converters require uploading personal snaps     |
 
 
-This creates demand for a **trust-first, offline converter** — especially after Snapchat’s **2026 bundled export** (media inside ZIP, no CDN links).
+This creates demand for a **trust-first, offline converter** – especially after Snapchat’s **2026 bundled export** (media inside ZIP, no CDN links).
 
 ## What SMK is (business terms)
 
 SMK is a **single-purpose desktop utility** in the **personal data portability / digital preservation** category. It is not a social app, not a Snapchat client, and not a subscription service.
 
-**Value proposition:** *Turn an opaque Snapchat export into a permanent personal media archive on the user’s own disk — without sending data to a third party.*
+**Value proposition:** *Turn an opaque Snapchat export into a permanent personal media archive on the user’s own disk – without sending data to a third party.*
 
 ## Strategic positioning
 
@@ -72,7 +72,7 @@ SMK is a **single-purpose desktop utility** in the **personal data portability /
 - **vs cloud “Snap export tools”:** No upload; GDPR/privacy-friendly story; works air-gapped after ZIP download
 - **vs manual unzip/rename:** Automated overlay merge, metadata, collision-safe naming, resume, verification
 - **vs generic EXIF tools:** Built for Snapchat’s exact export structure (multi-ZIP, main/overlay pairs, JSON schema)
-- **vs Snap’s own UX:** Snap does not ship a “restore to normal library” product — SMK fills that gap
+- **vs Snap’s own UX:** Snap does not ship a “restore to normal library” product – SMK fills that gap
 
 **Honest limitations (risk register)**
 
@@ -90,23 +90,23 @@ SMK is a **single-purpose desktop utility** in the **personal data portability /
 
 ## Business model (current)
 
-- **Free to use** — no paywall
+- **Free to use** – no paywall
 - **Optional tips:** PayPal, Ko-fi, Liberapay (via Support menu / About)
 - **Free support path:** GitHub star / issues
-- **Not enterprise SaaS** — no telemetry, no accounts, no recurring revenue engine today
+- **Not enterprise SaaS** – no telemetry, no accounts, no recurring revenue engine today
 
 ## Trust and compliance narrative (sellable to users/regulators)
 
-- **No telemetry** — no analytics phone-home
-- **Local processing** — export never leaves the machine (except optional map tile loads in File Checker)
-- **Transparent technical folder** — power users can audit `technical/reports/`
-- **User-controlled destructive actions** — duplicate deletion is explicit; staging delete gated on verification
+- **No telemetry** – no analytics phone-home
+- **Local processing** – export never leaves the machine (except optional map tile loads in File Checker)
+- **Transparent technical folder** – power users can audit `technical/reports/`
+- **User-controlled destructive actions** – duplicate deletion is explicit; staging delete gated on verification
 
 ## Target market (pragmatic)
 
 - Snapchat users with **years of Memories** doing a **one-time or occasional archive**
 - Privacy-conscious users refusing cloud converters
-- Windows home users (10/11 64-bit) — not IT departments (yet)
+- Windows home users (10/11 64-bit) – not IT departments (yet)
 
 **TAM is hard to quantify** (Snap does not publish export volumes), but the wedge is: *every user who exports Memories and finds the ZIP unusable.*
 
@@ -126,17 +126,17 @@ If you were funding this as a product:
 
 ## Roadmap at executive level ([README.md](../README.md))
 
-- **Phase A — Stability:** crashes, path portability, stat correctness, metadata integrity
-- **Phase B — UX clarity:** status, reporting, beginner language
-- **Phase C — Visual polish:** after behavior is stable
+- **Phase A – Stability:** crashes, path portability, stat correctness, metadata integrity
+- **Phase B – UX clarity:** status, reporting, beginner language
+- **Phase C – Visual polish:** after behavior is stable
 
 ## CEO one-liner
 
-> **SMK is a privacy-first Windows utility that unlocks the personal value trapped inside Snapchat’s data export — turning a technical ZIP archive into a lifetime photo library the user actually owns.**
+> **SMK is a privacy-first Windows utility that unlocks the personal value trapped inside Snapchat’s data export – turning a technical ZIP archive into a lifetime photo library the user actually owns.**
 
 ---
 
-# Part 2 — For a Project Manager
+# Part 2 – For a Project Manager
 
 ## Product scope (in / out)
 
@@ -204,16 +204,16 @@ flowchart TD
 
 **User-facing artifacts**
 
-- `merged/` — final photos/videos with overlays + metadata
-- Optional `raw/` — unfiltered copies
+- `merged/` – final photos/videos with overlays + metadata
+- Optional `raw/` – unfiltered copies
 - Human-readable filenames: `YYYY-MM-DD_HH-MM-SS.jpg` (+ collision suffix)
 
 **Technical artifacts** (under `%LOCALAPPDATA%\SnapchatMemoriesDownloader\accounts\<project>\technical\`)
 
-- `staging/` — extracted source media (large; deletable after verify)
-- `reports/` — processing, collisions, duplicates, session reports
-- `checkpoint/local_checkpoint.json` — resume state
-- `quarantine/` — suspect tiny/corrupt files
+- `staging/` – extracted source media (large; deletable after verify)
+- `reports/` – processing, collisions, duplicates, session reports
+- `checkpoint/local_checkpoint.json` – resume state
+- `quarantine/` – suspect tiny/corrupt files
 - `logs/`, `debug/`
 
 **Disk planning:** ~2–3× export ZIP size during processing (staging is the main cost).
@@ -249,10 +249,10 @@ Critical gates before public release:
 - SmartScreen without code signing
 - HEIC/WebP viewer quirks on Windows
 - Link-only export unsupported (may need clearer pre-flight detection UX)
-- Duplicate deletion is **permanent** — needs strong UX confirmation (already intentional)
+- Duplicate deletion is **permanent** – needs strong UX confirmation (already intentional)
 - Documentation split across Help (user) and agent-docs (maintainer)
 
-## Success metrics (suggested — not instrumented today)
+## Success metrics (suggested – not instrumented today)
 
 Because there is **no telemetry**, PM metrics must be **external**:
 
@@ -280,7 +280,7 @@ Because there is **no telemetry**, PM metrics must be **external**:
 
 ---
 
-# Part 3 — For a Software Developer
+# Part 3 – For a Software Developer
 
 ## System overview
 
@@ -372,7 +372,7 @@ Two-phase deterministic matching in [smd/local_pipeline.py](../smd/local_pipelin
   - **Videos:** order staged files by ffprobe `creation_time`, then UID
   - **Photos:** UID order only (Snapchat strips EXIF pre-export)
 
-**Critical:** [smd/staging_check.py](../smd/staging_check.py) reuses the **same** `build_match_map()` — divergence here caused real false “missing output” bugs.
+**Critical:** [smd/staging_check.py](../smd/staging_check.py) reuses the **same** `build_match_map()` – divergence here caused real false “missing output” bugs.
 
 ## Concurrency model
 
@@ -441,14 +441,14 @@ Worker sizing from [smd/system_profile.py](../smd/system_profile.py):
 
 - **~79 tests** across 15 modules, ~1s, **no Qt**
 - Unit: matching, export detect, staging check, metadata GPS, hardlinks, naming
-- Integration: [tests/test_full_pipeline_integration.py](../tests/test_full_pipeline_integration.py) — synthetic ZIP → full pipeline → resume → staging readiness (skips without ffmpeg)
+- Integration: [tests/test_full_pipeline_integration.py](../tests/test_full_pipeline_integration.py) – synthetic ZIP → full pipeline → resume → staging readiness (skips without ffmpeg)
 - Manual: [TEST_PLAN.md](TEST_PLAN.md) for release GUI smoke
 
 **Rule from [ARCHITECTURE.md](ARCHITECTURE.md):** docs are navigation aids; verify behavior in source before trusting stale docs.
 
 ## Data safety invariants (do not break)
 
-1. Never delete `merged/` automatically — user actions only
+1. Never delete `merged/` automatically – user actions only
 2. Staging delete gated on `check_staging_readiness()` passing
 3. Matching logic shared between pipeline and staging check
 4. Atomic writes for media outputs (`os.replace`, no in-place truncate)

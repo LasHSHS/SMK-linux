@@ -10,7 +10,7 @@ Run from project root:
 powershell -ExecutionPolicy Bypass -File .\scripts\fetch_ffmpeg.ps1
 ```
 
-Or build with `build_smd.ps1` — it fetches ffmpeg automatically if missing.
+Or build with `build_smd.ps1` – it fetches ffmpeg automatically if missing.
 
 Expected files after fetch:
 

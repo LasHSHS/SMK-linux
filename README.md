@@ -1,4 +1,4 @@
-# Snapchat Memories Keeper — Linux **BETA (untested)**
+# Snapchat Memories Keeper – Linux **BETA (untested)**
 
 > **This is not the official product.**  
 > Official SMK is **Windows-only**: https://github.com/LasHSHS/SMK  
@@ -36,4 +36,4 @@ See `CONTRIBUTING.md`. Parent product docs: Windows repo `agent-docs/`.
 
 ## License
 
-Same as Windows SMK (GPLv3) — see `LICENSE` / `NOTICE`.
+Same as Windows SMK (GPLv3) – see `LICENSE` / `NOTICE`.

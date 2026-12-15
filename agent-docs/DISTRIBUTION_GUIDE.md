@@ -1,4 +1,4 @@
-# Distribution Guide — All-in-One SMK (Windows)
+# Distribution Guide – All-in-One SMK (Windows)
 
 SMK is distributed as **one self-contained package**. End users install or unzip once and run `SMK.exe`. They never install Python, ffmpeg, pip, or other tools.
 
@@ -20,12 +20,12 @@ powershell -ExecutionPolicy Bypass -File .\build_smk.ps1
 
 This script:
 
-1. Creates/uses `.venv` (developers only — not shipped)
+1. Creates/uses `.venv` (developers only – not shipped)
 2. Downloads ffmpeg into `tools/ffmpeg/` if missing
 3. Runs `pyinstaller smd.spec`
 4. Copies ffmpeg beside `dist/smd/SMK.exe`
 
-**Output:** `dist/smd/` — zip this folder or compile `smk_installer.iss` with Inno Setup.
+**Output:** `dist/smd/` – zip this folder or compile `smk_installer.iss` with Inno Setup.
 
 ## Release checklist
 
